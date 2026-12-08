@@ -34,7 +34,7 @@ docker build -t dataset-ancestry . && docker run -p 8000:8000 -e API_KEYS=sk_...
 
 Every API call needs `Authorization: Bearer <key>` once any key exists; a server on a public address refuses to start without one. Calls are rate-limited per key (60/min, `--rate`) and metered: `dataset-ancestry-web usage` prints calls per key for billing.
 
-Endpoints: `POST /api/report`, `POST /api/dot`, `POST /api/check`, `POST /api/hash`, `POST /api/licenses`, plus `GET /healthz` and `GET /api/spec` (machine-readable field list).
+Endpoints: `POST /api/report`, `POST /api/dot`, `POST /api/check`, `POST /api/hash`, `POST /api/licenses`, `POST /api/detect`, plus `GET /healthz` and `GET /api/spec` (machine-readable field list).
 Files are sent as `{"name": ..., "content": ...}`, folders as `{"files": [...]}` or a base64 zip.
 
 ## Deploy and sell
