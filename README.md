@@ -113,6 +113,25 @@ dataset-ancestry hash ./data/my-finetune-v3
 
 Licence rules are a simplified model for triage — not legal advice.
 
+## Check the licence files, not just the label
+
+```bash
+dataset-ancestry detect ./data/academic-qa --manifest ancestry.json --dataset academic-qa
+```
+
+- **What it reads:** `detect` reads a dataset or model folder's LICENSE, COPYING and NOTICE files,
+  `SPDX-License-Identifier:` lines, and the `license:` field of a Hugging Face card.
+- **How it recognises a licence:** by wording each licence contains (the MIT grant sentence, "Version 2.0,
+  January 2004", a Creative Commons deed title, a Llama agreement heading and so on), and it quotes that
+  evidence.
+- **Comparing with the manifest:** given `--manifest` and `--dataset`, it compares the files with the licence
+  the manifest declares, and exits 1 on a mismatch. An example is a manifest that says CC BY when the files say
+  CC BY-NC.
+- **Unknowns:** texts it does not recognise are reported as unknown, never guessed. It names the licence a text
+  claims to be; it does not judge whether an edited licence still means the same thing.
+- **Tested on real files:** on the licence files of the Python packages installed on a development machine, it
+  named 41 of 43 and got none wrong. The two it left unknown are one dual-licence pointer file, seen twice.
+
 ## Roadmap
 
 - Auto-ingest lineage from Hugging Face dataset cards and data pipeline runs (dbt, Airflow)

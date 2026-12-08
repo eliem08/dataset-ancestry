@@ -32,6 +32,7 @@ LICENSES: dict[str, dict] = {
     "MIT": {"by": True},
     "ISC": {"by": True},
     "Zlib": {"by": True},
+    "PSF-2.0": {"by": True},
     "Apache-2.0": {"by": True},
     "BSD-2-Clause": {"by": True},
     "BSD-3-Clause": {"by": True},

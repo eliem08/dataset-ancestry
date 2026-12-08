@@ -36,6 +36,14 @@
    "dir": {
     "files": [
      {
+      "name": "academic-qa/LICENSE",
+      "content": "Attribution-NonCommercial 4.0 International\n\n=======================================================\n\nCreative Commons Corporation (\"Creative Commons\") is not a law firm and does not provide legal services or legal advice.\n(Sample licence header for tests; the full text is at https://creativecommons.org/licenses/by-nc/4.0/legalcode)\n"
+     },
+     {
+      "name": "academic-qa/README.md",
+      "content": "---\nlicense: cc-by-nc-4.0\nlanguage: en\n---\n# Academic QA\n\nQuestion-answer pairs (sample folder for `detect`).\n"
+     },
+     {
       "name": "ancestry.json",
       "content": "{\n  \"datasets\": {\n    \"wiki-dump-2025\": {\"license\": \"CC-BY-SA-4.0\", \"url\": \"https://dumps.wikimedia.org/\", \"attribution\": \"Wikipedia contributors\"},\n    \"stack-snippets\": {\"license\": \"CC-BY-SA-4.0\", \"attribution\": \"Stack Exchange users\"},\n    \"support-tickets\": {\"license\": \"proprietary-owned\", \"attribution\": \"Acme Inc.\"},\n    \"academic-qa\": {\"license\": \"CC-BY-NC-4.0\", \"attribution\": \"Univ. QA Lab\"},\n    \"public-domain-books\": {\"license\": \"CC0-1.0\"},\n    \"wiki-clean\": {\"parents\": [\"wiki-dump-2025\"], \"transform\": \"dedupe + language filter\"},\n    \"instruct-mix\": {\"parents\": [\"wiki-clean\", \"stack-snippets\", \"public-domain-books\"], \"transform\": \"templated instruction generation\"},\n    \"my-finetune-v3\": {\"parents\": [\"instruct-mix\", \"support-tickets\", \"academic-qa\"], \"transform\": \"merge + PII scrub\"}\n  }\n}\n"
      }
@@ -47,6 +55,28 @@
   "op": "licenses",
   "payload": {
    "name": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "op": "detect",
+  "payload": {
+   "dir": {
+    "files": [
+     {
+      "name": "LICENSE",
+      "content": "Attribution-NonCommercial 4.0 International\n\n=======================================================\n\nCreative Commons Corporation (\"Creative Commons\") is not a law firm and does not provide legal services or legal advice.\n(Sample licence header for tests; the full text is at https://creativecommons.org/licenses/by-nc/4.0/legalcode)\n"
+     },
+     {
+      "name": "README.md",
+      "content": "---\nlicense: cc-by-nc-4.0\nlanguage: en\n---\n# Academic QA\n\nQuestion-answer pairs (sample folder for `detect`).\n"
+     }
+    ]
+   },
+   "manifest": {
+    "name": "ancestry.json",
+    "content": "{\n  \"datasets\": {\n    \"wiki-dump-2025\": {\"license\": \"CC-BY-SA-4.0\", \"url\": \"https://dumps.wikimedia.org/\", \"attribution\": \"Wikipedia contributors\"},\n    \"stack-snippets\": {\"license\": \"CC-BY-SA-4.0\", \"attribution\": \"Stack Exchange users\"},\n    \"support-tickets\": {\"license\": \"proprietary-owned\", \"attribution\": \"Acme Inc.\"},\n    \"academic-qa\": {\"license\": \"CC-BY-NC-4.0\", \"attribution\": \"Univ. QA Lab\"},\n    \"public-domain-books\": {\"license\": \"CC0-1.0\"},\n    \"wiki-clean\": {\"parents\": [\"wiki-dump-2025\"], \"transform\": \"dedupe + language filter\"},\n    \"instruct-mix\": {\"parents\": [\"wiki-clean\", \"stack-snippets\", \"public-domain-books\"], \"transform\": \"templated instruction generation\"},\n    \"my-finetune-v3\": {\"parents\": [\"instruct-mix\", \"support-tickets\", \"academic-qa\"], \"transform\": \"merge + PII scrub\"}\n  }\n}\n"
+   },
+   "dataset": "academic-qa"
   }
  }
 ]

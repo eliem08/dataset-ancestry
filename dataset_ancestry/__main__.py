@@ -5,6 +5,7 @@ import os
 import sys
 
 from .core import USES, Lineage, hash_dir
+from .licdetect import compare, detect
 from .licenses import LICENSES, lookup
 
 
@@ -27,12 +28,42 @@ def build_parser():
     h.add_argument("dir")
     lic = sub.add_parser("licenses", help="list recognised licences, or look one name up")
     lic.add_argument("name", nargs="?", help="a licence name as written in your manifest, e.g. 'CC BY-SA 3.0'")
+    dt = sub.add_parser("detect", help="read the licence files in a dataset or model folder")
+    dt.add_argument("dir")
+    dt.add_argument("--manifest", help="compare with the licence this manifest declares")
+    dt.add_argument("--dataset", help="the source dataset in the manifest")
+    dt.add_argument("--json", action="store_true")
     return ap
 
 
 def _run(argv=None):
     ap = build_parser()
     a = ap.parse_args(argv)
+    if a.cmd == "detect":
+        found = detect(a.dir)
+        verdict = None
+        if a.manifest or a.dataset:
+            if not (a.manifest and a.dataset):
+                raise ValueError("--manifest and --dataset go together")
+            lin = Lineage.load(a.manifest)
+            if a.dataset not in lin.ds:
+                raise ValueError(f"no dataset {a.dataset!r} in {a.manifest}")
+            verdict = compare(lin.ds[a.dataset].get("license", ""), found)
+        if a.json:
+            print(
+                json.dumps(
+                    {"files": found, "matches_manifest": verdict and verdict[0], "verdict": verdict and verdict[1]},
+                    indent=2,
+                )
+            )
+        else:
+            for f in found:
+                print(f"{f['file']:<28} {f['license'] or 'UNKNOWN':<22} ({f['evidence']})")
+            if not found:
+                print("no licence files found")
+            if verdict:
+                print(("OK  " if verdict[0] else "MISMATCH  ") + verdict[1])
+        return 1 if verdict and not verdict[0] else 0
     if a.cmd == "licenses":
         if a.name:
             found = lookup(a.name)
